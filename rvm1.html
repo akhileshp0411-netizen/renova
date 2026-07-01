@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Renova RVM</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* Top Navigation Bar */
+    nav {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    nav a {
+      color: orange;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+    }
+    nav a:hover {
+      background: orange;
+      color: black;
+    }
+    nav a.active {
+      background: orange;
+      color: black;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 44px;
+      font-weight: bold;
+      color: #111;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 18px;
+      font-style: italic;
+      color: #555;
+    }
+
+    /* Main RVM Section */
+    .rvm-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    /* Left Scanning Box */
+    .scanner-box {
+      flex: 1;
+      background: #222; /* light shade of black */
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      min-height: 320px; /* smaller height */
+    }
+    .scanner-light {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: rgba(255,165,0,0.4); /* orange light */
+      animation: scan 3s linear infinite;
+    }
+    @keyframes scan {
+      0% { top: -100%; }
+      100% { top: 100%; }
+    }
+    .scanner-box button {
+      margin-top: 25px;
+      background: orange;
+      color: black;
+      font-weight: bold;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+    .scanner-box button:hover {
+      background: #ff6600;
+    }
+
+    /* Right Details Panel */
+    .details-box {
+      flex: 1;
+      background: linear-gradient(135deg, #ffcc80, #ff9933); /* orange texture */
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      padding: 40px;
+      text-align: center;
+      color: black;
+      min-height: 320px; /* smaller height */
+    }
+    .details-box h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #111;
+    }
+    .result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #111;
+    }
+    .balance {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="D:\RVM\home.html">Home</a>
+    <a href="D:\RVM\dashboard.html">Dashboard</a>
+    <a href="D:\RVM\rvm1.html" class="active">RVM</a>
+    <a href="D:\RVM\rewards.html">Rewards</a>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>Renova</h1>
+    <p>"Turn Waste into Rewards with Renova"</p>
+  </header>
+
+  <!-- RVM Section -->
+  <div class="rvm-container">
+    <!-- Left: Scanning Box -->
+    <div class="scanner-box">
+      <div class="scanner-light"></div>
+      Material Detection & Credits
+      <button onclick="insertMaterial()">Insert</button>
+    </div>
+
+    <!-- Right: Details Panel -->
+    <div class="details-box">
+      <h2>Detection Details</h2>
+      <div class="result" id="result">No material detected yet.</div>
+      <div class="balance" id="balance">Current Balance: 0 credits</div>
+    </div>
+  </div>
+
+  <script>
+    let currentCredits = 0;
+
+    function insertMaterial() {
+      // Simulate random material detection
+      const materials = [
+        {name: "Plastic Bottle", credits: 10},
+        {name: "Glass Bottle", credits: 20},
+        {name: "Metal Can", credits: 15},
+        {name: "Paper/Cardboard", credits: 5},
+        {name: "E-Waste", credits: 30}
+      ];
+      const detected = materials[Math.floor(Math.random() * materials.length)];
+
+      currentCredits += detected.credits;
+
+      document.getElementById("result").innerText = 
+        `Inserted: ${detected.name} | Credits Gained: ${detected.credits}`;
+      document.getElementById("balance").innerText = 
+        `Current Balance: ${currentCredits} credits`;
+    }
+  </script>
+</body>
+</html>

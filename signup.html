@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Renova — Sign Up / Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --black:#111;
+      --orange-1:#ff8c00;
+      --orange-2:#ff6600;
+      --card-radius:12px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.12);
+      --muted:#f7f7f7;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:#fff;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Card */
+    .card{
+      width:460px;
+      max-width:96%;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background:linear-gradient(180deg,#fff,#fff);
+    }
+
+    /* Header */
+    .card-header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:18px 20px;
+      background:var(--black);
+      color:var(--orange-1);
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--orange-2),var(--orange-1));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--black);
+      font-weight:900;
+      font-size:18px;
+      box-shadow:0 8px 20px rgba(255,140,0,0.12);
+    }
+    .card-header h1{ margin:0; font-size:18px; letter-spacing:0.6px; }
+
+    /* Tabs */
+    .tabs{
+      display:flex;
+      gap:8px;
+      padding:14px 18px;
+      background:linear-gradient(180deg,#fff,#fff);
+      border-bottom:1px solid rgba(0,0,0,0.04);
+    }
+    .tab{
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      color:#444;
+      background:transparent;
+      border:1px solid transparent;
+    }
+    .tab.active{
+      background: linear-gradient(90deg,var(--orange-2),var(--orange-1));
+      color:var(--black);
+      box-shadow: 0 8px 20px rgba(255,140,0,0.08);
+    }
+
+    /* Body */
+    .card-body{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .form{
+      display:none;
+      flex-direction:column;
+      gap:12px;
+    }
+    .form.active{ display:flex; }
+
+    .field{ display:flex; flex-direction:column; gap:8px; }
+    .field label{ font-size:13px; color:#444; }
+    .field input{
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid #e6e6e6;
+      font-size:14px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      margin-top:6px;
+    }
+    .btn{
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+    }
+    .btn.primary{
+      background:var(--black);
+      color:var(--orange-1);
+      box-shadow: 0 8px 20px rgba(17,17,17,0.06);
+    }
+    .btn.ghost{
+      background:transparent;
+      color:#444;
+      border:1px solid rgba(0,0,0,0.06);
+    }
+
+    .meta{ font-size:13px; color:#666; text-align:left; margin-top:6px; }
+
+    .footer-note{
+      padding:12px 22px 22px;
+      font-size:13px;
+      color:#666;
+      text-align:center;
+    }
+
+    /* small helper link */
+    .inline-link{
+      color:var(--orange-1);
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      background:transparent;
+      border:none;
+      padding:0;
+      font-size:13px;
+    }
+
+    @media (max-width:520px){
+      .card{ width:100%; }
+      .actions{ flex-direction:column-reverse; align-items:stretch; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="pageTitle">
+    <header class="card-header">
+      <div class="logo">R</div>
+      <h1 id="pageTitle">Renova — Account</h1>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Account tabs">
+      <button class="tab active" id="tab-signup" role="tab" aria-selected="true" onclick="showForm('signup')">Sign Up</button>
+      <button class="tab" id="tab-login" role="tab" aria-selected="false" onclick="showForm('login')">Login</button>
+    </nav>
+
+    <section class="card-body">
+      <!-- Sign Up Form -->
+      <form id="form-signup" class="form active" onsubmit="event.preventDefault(); submitSignup();">
+        <div class="meta">Create your Renova account to start earning credits at our machines.</div>
+
+        <div class="field">
+          <label for="su-name">Full name</label>
+          <input id="su-name" type="text" placeholder="Your full name" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="su-phone">Phone number</label>
+          <input id="su-phone" type="tel" inputmode="numeric" placeholder="Phone number" autocomplete="tel" required />
+        </div>
+
+        <div class="field">
+          <label for="su-password">Create password</label>
+          <input id="su-password" type="password" placeholder="Choose a password" autocomplete="new-password" required />
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" onclick="clearSignup()">Clear</button>
+          <button type="submit" class="btn primary">Sign up</button>
+        </div>
+
+        <div style="margin-top:8px; font-size:13px; color:#555;">
+          Already have an account? <button class="inline-link" type="button" onclick="showForm('login')">Login here</button>
+        </div>
+      </form>
+
+      <!-- Login Form (on same page) -->
+      <form id="form-login" class="form" onsubmit="event.preventDefault(); submitLogin();">
+        <div class="meta">Sign in to access your credits, view rewards, and locate nearby machines.</div>
+
+        <div class="field">
+          <label for="li-phone">Phone number</label>
+          <input id="li-phone" type="tel" inputmode="numeric" placeholder="Enter phone number" autocomplete="tel" required />
+        </div>
+
+        <div class="field">
+          <label for="li-password">Password</label>
+          <input id="li-password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+        </div>
+<nav>
+        <div class="actions">
+          <button type="button" class="btn ghost" onclick="clearLogin()">Clear</button>
+          <button type="submit" class="btn primary" href="D:\RVM\home.html">Login</button>
+        </div>
+</nav>
+
+        <div style="margin-top:8px; font-size:13px; color:#555;">
+          New here? <button class="inline-link" type="button" onclick="showForm('signup')">Create an account</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="footer-note">
+      Admin access: <button class="inline-link" onclick="openAdmin()">Admin Login</button>
+    </div>
+  </main>
+
+  <script>
+    // Tab / form switching
+    function showForm(name){
+      const signupTab = document.getElementById('tab-signup');
+      const loginTab = document.getElementById('tab-login');
+      const signupForm = document.getElementById('form-signup');
+      const loginForm = document.getElementById('form-login');
+
+      if(name === 'signup'){
+        signupTab.classList.add('active');
+        signupTab.setAttribute('aria-selected','true');
+        loginTab.classList.remove('active');
+        loginTab.setAttribute('aria-selected','false');
+        signupForm.classList.add('active');
+        loginForm.classList.remove('active');
+      } else {
+        loginTab.classList.add('active');
+        loginTab.setAttribute('aria-selected','true');
+        signupTab.classList.remove('active');
+        signupTab.setAttribute('aria-selected','false');
+        loginForm.classList.add('active');
+        signupForm.classList.remove('active');
+      }
+      // focus first input
+      setTimeout(()=> {
+        const first = document.querySelector('.form.active input');
+        if(first) first.focus();
+      }, 80);
+    }
+
+    // Form helpers (prototype)
+    function clearSignup(){
+      document.getElementById('su-name').value = '';
+      document.getElementById('su-phone').value = '';
+      document.getElementById('su-password').value = '';
+    }
+    function clearLogin(){
+      document.getElementById('li-phone').value = '';
+      document.getElementById('li-password').value = '';
+    }
+
+    function submitSignup(){
+      const name = document.getElementById('su-name').value.trim();
+      const phone = document.getElementById('su-phone').value.trim();
+      const pass = document.getElementById('su-password').value;
+      if(!name || !phone || !pass){ alert('Please complete all fields'); return; }
+      transient('Account created (demo): ' + name);
+      clearSignup();
+      showForm('login');
+    }
+
+    function submitLogin(){
+      const phone = document.getElementById('li-phone').value.trim();
+      const pass = document.getElementById('li-password').value;
+      if(!phone || !pass){ alert('Please enter phone and password'); return; }
+      transient('Logged in (demo): ' + phone);
+      clearLogin();
+    }
+
+    // small transient toast
+    function transient(text){
+      const el = document.createElement('div');
+      el.style.position='fixed';
+      el.style.right='20px';
+      el.style.bottom='20px';
+      el.style.background='linear-gradient(90deg,var(--orange-2),var(--orange-1))';
+      el.style.color='#111';
+      el.style.padding='12px 16px';
+      el.style.borderRadius='10px';
+      el.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)';
+      el.style.fontWeight='700';
+      el.style.zIndex='120';
+      el.innerText = text;
+      document.body.appendChild(el);
+      setTimeout(()=> el.style.opacity='0',2000);
+      setTimeout(()=> el.remove(),2400);
+    }
+
+    // Admin small action (prototype)
+    function openAdmin(){
+      const adminUser = prompt('Admin username (demo)');
+      if(!adminUser) return;
+      const adminPass = prompt('Admin password (demo)');
+      if(!adminPass) return;
+      transient('Admin logged in (demo): ' + adminUser);
+    }
+
+    // Initialize focus
+    document.addEventListener('DOMContentLoaded', () => showForm('signup'));
+  </script>
+</body>
+</html>
+

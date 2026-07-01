@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Renova — Rewards</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --black:#111;
+      --orange-1:#ff8c00;
+      --orange-2:#ff6600;
+      --muted:#f7f7f7;
+      --card-radius:12px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.12);
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:#fff;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Top nav (same texture style as Home) */
+    nav{
+      background:var(--black);
+      color:var(--orange-1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      padding:12px 20px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.18);
+      position:sticky;
+      top:0;
+      z-index:40;
+    }
+    .nav-btn{
+      color:var(--orange-1);
+      background:transparent;
+      border:none;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      letter-spacing:0.3px;
+      text-decoration:none;
+      font-size:15px;
+    }
+    .nav-btn:hover{ background: rgba(255,140,0,0.08); color:#fff; }
+    .nav-btn.active{
+      background: linear-gradient(90deg,var(--orange-2),var(--orange-1));
+      color:var(--black);
+      box-shadow: 0 6px 18px rgba(255,140,0,0.12);
+    }
+
+    /* Page header */
+    header{
+      text-align:center;
+      padding:28px 18px;
+    }
+    header .brand{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--orange-2),var(--orange-1));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--black);
+      font-weight:900;
+      font-size:20px;
+      box-shadow:0 8px 20px rgba(255,140,0,0.12);
+    }
+    header h1{ margin:12px 0 0 0; font-size:28px; color:var(--black); letter-spacing:1px; }
+    header p{ margin:6px 0 0 0; color:#666; font-size:14px; }
+
+    /* Container */
+    .container{
+      max-width:1100px;
+      margin:20px auto 80px;
+      padding:0 18px;
+    }
+
+    /* Rewards grid (styled to match home textures) */
+    .rewards-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:22px;
+      margin-top:18px;
+    }
+
+    .reward-card{
+      background: linear-gradient(180deg,#fff,#fff);
+      border-radius:var(--card-radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+      position:relative;
+      min-height:160px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      transition:transform .18s ease, box-shadow .18s ease;
+      overflow:hidden;
+    }
+    .reward-card .accent{
+      height:8px;
+      width:100%;
+      border-radius:8px;
+      background: linear-gradient(90deg,var(--orange-2),var(--orange-1));
+      position:absolute;
+      top:0;
+      left:0;
+    }
+    .reward-card:hover{ transform:translateY(-6px); box-shadow:0 14px 30px rgba(0,0,0,0.18); }
+
+    .reward-title{ font-size:18px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; color:var(--black); }
+    .reward-sub{ font-size:13px; margin-top:8px; color:#555; }
+    .unlock{ font-size:13px; margin-top:12px; color:#333; font-weight:700; }
+
+    .locked-badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:10px;
+      background:linear-gradient(90deg, rgba(17,17,17,0.04), rgba(17,17,17,0.02));
+      font-weight:700;
+      color:#111;
+    }
+
+    /* Header info row */
+    .top-info{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:8px;
+    }
+    .credit-summary{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .credit-badge{
+      background: linear-gradient(90deg,var(--orange-2),var(--orange-1));
+      color:var(--black);
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:800;
+      font-size:20px;
+      box-shadow: 0 10px 30px rgba(255,140,0,0.12);
+      letter-spacing:1px;
+    }
+    .small-note{ font-size:13px; color:#666; }
+
+    /* Tip and footer */
+    .note{ font-size:13px; color:#666; margin-top:14px; text-align:center; }
+
+    @media (max-width:640px){
+      header h1{ font-size:22px; }
+      .reward-card{ min-height:150px; padding:16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-btn" href="D:\RVM\home.html">Home</a>
+    <a class="nav-btn" href="D:\RVM\dashboard.html">Dashboard</a>
+    <a class="nav-btn" href="D:\RVM\rvm1.html">RVM</a>
+    <a class="nav-btn active" href="D:\RVM\rewards.html">Rewards</a>
+  </nav>
+
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Renova</h1>
+        <p>Turn Waste into Rewards with Renova</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="top-info">
+        <div>
+          <h2 style="margin:0; font-size:20px; color:var(--black);">Available Rewards</h2>
+          <div class="small-note">Collect credits at Renova machines to unlock rewards.</div>
+        </div>
+
+        <div class="credit-summary" aria-live="polite">
+          <div style="text-align:right;">
+            <div style="font-size:13px; color:#666;">Your Balance</div>
+            <div class="credit-badge" id="creditValue">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rewards-grid" id="rewardsGrid">
+        <div class="reward-card" id="reward-400">
+          <div class="accent"></div>
+          <div>
+            <div class="reward-title">Cash Prize</div>
+            <div class="reward-sub">Direct cash reward sent online when unlocked.</div>
+            <div class="unlock">Unlocks at 400 credits</div>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:12px;">
+            <div class="locked-badge" id="badge-400">🔒 Locked</div>
+          </div>
+        </div>
+
+        <div class="reward-card" id="reward-600">
+          <div class="accent"></div>
+          <div>
+            <div class="reward-title">Movie Ticket Voucher</div>
+            <div class="reward-sub">Redeemable at partner cinemas.</div>
+            <div class="unlock">Unlocks at 600 credits</div>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:12px;">
+            <div class="locked-badge" id="badge-600">🔒 Locked</div>
+          </div>
+        </div>
+
+        <div class="reward-card" id="reward-800">
+          <div class="accent"></div>
+          <div>
+            <div class="reward-title">50% Discount Coupon</div>
+            <div class="reward-sub">Discounts from partner stores and cafes.</div>
+            <div class="unlock">Unlocks at 800 credits</div>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:12px;">
+            <div class="locked-badge" id="badge-800">🔒 Locked</div>
+          </div>
+        </div>
+
+        <div class="reward-card" id="reward-1000">
+          <div class="accent"></div>
+          <div>
+            <div class="reward-title">Premium Cash Prize</div>
+            <div class="reward-sub">Higher-value cash reward for top recyclers.</div>
+            <div class="unlock">Unlocks at 1000 credits</div>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:12px;">
+            <div class="locked-badge" id="badge-1000">🔒 Locked</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">Tip: Visit the RVM page to insert materials and earn credits instantly.</div>
+    </section>
+  </main>
+
+  <script>
+    // Keep the same simple simulation logic used elsewhere so the rewards page uses the same texture and behavior
+    let credits = 0;
+    const creditEl = document.getElementById('creditValue');
+    const thresholds = [400,600,800,1000];
+
+    // Expose a function so other pages (RVM) can update the balance if integrated
+    window.renova = window.renova || {};
+    window.renova.addCredits = function(amount, materialName){
+      credits += amount;
+      updateUI(materialName, amount);
+    };
+
+    function updateUI(materialName, amount){
+      creditEl.innerText = credits;
+      thresholds.forEach(t => {
+        const badge = document.getElementById('badge-' + t);
+        const card = document.getElementById('reward-' + t);
+        if (!badge || !card) return;
+        if (credits >= t) {
+          badge.innerText = '✅ Unlocked';
+          badge.style.background = 'linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02))';
+          card.style.boxShadow = '0 14px 30px rgba(0,0,0,0.12)';
+          card.style.transform = 'translateY(-4px)';
+        } else {
+          badge.innerText = '🔒 Locked';
+        }
+      });
+
+      if(materialName){
+        // small transient toast
+        const el = document.createElement('div');
+        el.style.position='fixed';
+        el.style.right='20px';
+        el.style.bottom='20px';
+        el.style.background='linear-gradient(90deg,var(--orange-2),var(--orange-1))';
+        el.style.color='#111';
+        el.style.padding='12px 16px';
+        el.style.borderRadius='10px';
+        el.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)';
+        el.style.fontWeight='700';
+        el.style.zIndex='120';
+        el.innerText = `${materialName} detected • +${amount} credits`;
+        document.body.appendChild(el);
+        setTimeout(()=> el.style.opacity='0',2200);
+        setTimeout(()=> el.remove(),2600);
+      }
+    }
+
+    // initialize UI
+    creditEl.innerText = credits;
+
+    // For quick testing in isolation, allow keyboard shortcut: press "I" to simulate an insert
+    document.addEventListener('keydown', (e) => {
+      if(e.key.toLowerCase() === 'i'){
+        // simulate a plastic bottle insert
+        window.renova.addCredits(10, 'Plastic Bottle');
+      }
+    });
+  </script>
+</body>
+</html>
